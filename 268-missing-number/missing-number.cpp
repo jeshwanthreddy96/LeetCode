@@ -7,7 +7,7 @@ public:
             freq[nums[i]] = true;
         }
 
-        for(int i=0;i<nums.size();i++){
+        for( i=0;i<nums.size();i++){
             if(freq[i] == false){
                 return i;
             }
