@@ -1,18 +1,15 @@
 class Solution {
 public:
     bool isSubsequence(string s, string t) {
-        string ans = "";
-        int j=0;
-        for(int i=0;i<s.size();i++){
-            for(;j<t.size();j++){
-                if(s[i] == t[j]){
-                    ans.push_back(t[j]);
-                    j++;
-                    break;
-                }
-            }
+       int i=0;
+       int j=0;
+       while(i<s.size() && j<t.size()){
+        if(s[i] == t[j]){
+            i++;
         }
-        return ans == s;
+        j++;
+       }
+       return i == s.size();
         
     }
 };
