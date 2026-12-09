@@ -6,16 +6,11 @@ public:
         }
         int freq[256] = {0};
         for(int i=0;i<s.size();i++){
-            freq[s[i]-'a']++;
-
+            freq[s[i]]++;
+            freq[t[i]]--;
         }
-        int temp[256] = {0};
-        for(int j=0;j<s.size();j++){
-            temp[t[j]-'a']++;
-
-        }
-        for(int k=0;k<256;k++){
-            if(freq[k] != temp[k]){
+        for(int i=0;i<256;i++){
+            if(freq[i] != 0){
                 return false;
             }
         }
