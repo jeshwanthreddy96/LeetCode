@@ -4,14 +4,18 @@ class Solution(object):
         :type s: str
         :rtype: int
         """
-        z = ""
-        c = 0
-        for i in s:
-            if i in z:
-                z = z[z.index(i) + 1:]
-            z += i
-            c = max(c, len(z))
-        return c
+        l = 0
+        visited = set()
+        res = 0
+        for r in range(len(s)):
+            while s[r] in visited:
+                visited.remove(s[l])
+                l+=1
+            visited.add(s[r])
+            res = max(res,len(visited))
+        return res
+                
+
 
 
 
