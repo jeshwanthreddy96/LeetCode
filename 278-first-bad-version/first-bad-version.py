@@ -11,7 +11,7 @@ class Solution(object):
         """
         l = 1
         r = n
-        ans = float('inf')
+
         while l <= r:
             mid = l + (r-l)/2
             if isBadVersion(mid):
