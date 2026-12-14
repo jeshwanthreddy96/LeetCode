@@ -15,7 +15,7 @@ class Solution(object):
         while l <= r:
             mid = l + (r-l)/2
             if isBadVersion(mid):
-                ans = min(ans , mid)
+                ans = mid
                 r =mid - 1
             else:
                 l = mid + 1
