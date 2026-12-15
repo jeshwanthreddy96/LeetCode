@@ -7,26 +7,27 @@ class Solution(object):
         if len(nums) <= 1:
             return nums
 
-        middle = len(nums) // 2
-        left_half = self.sortArray(nums[:middle])
-        right_half = self.sortArray(nums[middle:])
+        mid= len(nums)//2
 
-        return self.merge(left_half, right_half)
+        left_arr = self.sortArray(nums[:mid])
+        right_arr = self.sortArray(nums[mid:])
 
-    def merge(self, left_half, right_half):
-        sorted_nums = []
-        left_index = 0
-        right_index = 0
+        return self.merge(left_arr,right_arr)
 
-        while left_index < len(left_half) and right_index < len(right_half):
-            if left_half[left_index] <= right_half[right_index]:
-                sorted_nums.append(left_half[left_index])
-                left_index += 1
+    def merge(self,left,right):
+        result = []
+        i,j = 0,0
+        n,m = len(left),len(right)
+
+        while i < n and j < m:
+            if left[i] <= right[j]:
+                result.append(left[i])
+                i += 1
             else:
-                sorted_nums.append(right_half[right_index])
-                right_index += 1
+                result.append(right[j])
+                j += 1
 
-        sorted_nums.extend(left_half[left_index:])
-        sorted_nums.extend(right_half[right_index:])
-
-        return sorted_nums
+        result.extend(left[i:])
+        result.extend(right[j:])
+        
+        return result
